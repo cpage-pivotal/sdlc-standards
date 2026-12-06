@@ -1,6 +1,6 @@
 # What a failed push means
 
-Find the first error in the app's logs, then the line below that matches it.
+Find the first error in the app's logs, then the line below that matches it. A failure of the platform rather than the app (`CF-DatabaseError`, `CF-ServiceUnavailable`, a 5xx status, a timeout) has no line here: report it, as step 5 of the skill says.
 
 | In the logs | Cause | What to do |
 | --- | --- | --- |

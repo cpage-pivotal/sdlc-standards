@@ -53,9 +53,15 @@ How to size and configure each stack:
 
 If the push was refused before anything was pushed (`unknown buildpack`, `buildpacks is required`), nothing was fetched or created: fix the buildpacks from `buildpacksList` and push again. That doesn't count as your retry.
 
-Otherwise, read the app's recent logs with `applicationLogs` straight away, find the first error, and look it up in [failures](references/failures.md). Report the cause in a sentence and the line of the log that shows it. Push again only if the fix is in what you choose (the buildpack, memory, the Java version, a profile), and only once.
+If the push failed because of the platform, not the app (a Cloud Controller error such as `CF-DatabaseError`, `CF-ServiceUnavailable`, a 5xx status, a timeout, or a response that couldn't be read), stop: report `deployed: false` with the error, as a platform problem. The tool has already carried the push as far as the platform let it. Don't restart the app to catch up: restarting an app that has a newer package restages it. Don't push again, and don't sleep and check again.
 
-## 6. Report
+Otherwise, read the app's recent logs with `applicationLogs` straight away, find the first error, and look it up in [failures](references/failures.md). Report the cause in a sentence and the line of the log that shows it. Push again only if the fix is in what you choose (the buildpack, memory, the Java version, a profile), and only once. Never use `restartApplication`, `stopApplication` or `startApplication` on a dev build: a push is the only way to change it.
+
+## 6. Check it, if you do
+
+A push that returns a running app is deployed: you needn't check it. If you fetch a page to name what the approver should try, know that the apps domain may be behind a CDN that caches static files (CSS, JavaScript, images) for hours: add a query string no one has used (`?v=<the commit>`), or the answer may be an earlier deployment's file. Never conclude from a static file that the app runs old code.
+
+## 7. Report
 
 - `deployed: true`, with the app's `url`, and a `reason` that tells the approver what to try: the pages or endpoints the change adds or touches.
 - `deployed: false`, with a `reason` the approver can act on: why it isn't deployable, or why the push failed and what would fix it.
