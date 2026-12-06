@@ -4,6 +4,7 @@ The host zipped the source tree without `node_modules`. The Node.js buildpack in
 
 | Setting | Value |
 | --- | --- |
+| `buildpacks` | The Node.js buildpack from `buildpacksList` (`nodejs_buildpack`) |
 | `memory` | `512`; `256` for a small Express server; `1024` if it builds at staging (see below) |
 | `disk` | `1024` |
 | Node version | The buildpack reads `engines.node` in `package.json`. If it is missing, the buildpack's default is used; note it in your reason only if the app fails |

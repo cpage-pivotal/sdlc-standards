@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript, with nothing to build.
 | --- | --- |
 | `memory` | `64` |
 | `disk` | `256` |
-| `buildpacks` | `["staticfile_buildpack"]` if the repository has no `Staticfile` (without one, the buildpack isn't detected) |
+| `buildpacks` | The Staticfile buildpack from `buildpacksList` (`staticfile_buildpack`), whether or not the repository has a `Staticfile` |
 
 Notes:
 - The site's `index.html` must be at the root of the source, or in the directory a `Staticfile` names with `root:`.

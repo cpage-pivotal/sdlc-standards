@@ -4,7 +4,9 @@ Find the first error in the app's logs, then the line below that matches it.
 
 | In the logs | Cause | What to do |
 | --- | --- | --- |
-| `None of the buildpacks detected a compatible application` | Nothing the buildpacks recognise: no jar, no `package.json`, no `Staticfile` | A static site: push again with `buildpacks: ["staticfile_buildpack"]`. Otherwise not deployable: say what the repository is |
+| `unknown buildpack [...]` (the push is refused before anything is fetched) | A buildpack name the foundation doesn't have | Push again with one from `buildpacksList`; the refusal lists them. Not your retry |
+| `buildpacks is required` | The push named no buildpacks | Choose them (step 3 of the skill) and push again. Not your retry |
+| `None of the buildpacks detected a compatible application`, or the buildpack's detect or compile failing | The buildpack doesn't fit what was pushed: no jar for the Java buildpack, no `package.json` for Node.js | The wrong buildpack for the stack: push again with the right one. Otherwise not deployable: say what the repository is |
 | `UnsupportedClassVersionError`, `class file version 65.0` (or similar) | The JRE is older than the Java the jar was compiled for (61 = 17, 65 = 21) | Push again with `JBP_CONFIG_OPEN_JDK_JRE` set to that version |
 | `OutOfMemoryError`, `Exited with status 137`, `memory quota exceeded`, the memory calculator failing at staging | Too little memory | Push again with double the memory, at most `2048` |
 | `Failed to configure a DataSource`, `Connection refused` to a database host, `UnknownHostException` for a service | It needs a service the dev space doesn't have | Not deployable: say which service. If a profile avoids it, push again with `SPRING_PROFILES_ACTIVE` |
