@@ -39,6 +39,7 @@ Ignore buildpacks for other kinds of image (names with `cnb` or `native_image`) 
 
 Call `pushApplicationFromSource` with:
 - `applicationName` and `sourceUrl`: exactly as you were given them;
+- `freshRoute`: true. A redeploy then moves the app to a new hostname, so a CDN in front of the apps domain has nothing of an earlier push to serve; the URL to report is the one this push returns;
 - `buildpacks`: from step 3;
 - `memory` and `disk`, in megabytes: the manifest's, else the stack's reference file's;
 - `environment`: only what the app needs to start (the manifest's, a profile, the Java version). Never a secret;
